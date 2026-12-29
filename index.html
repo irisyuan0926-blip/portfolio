@@ -645,6 +645,11 @@ body.zh [data-lang="zh"]{display:revert;}
 body.zh span[data-lang="zh"]{display:inline;}
 body.zh span[data-lang="en"]{display:none;}
 span[data-lang="zh"]{display:none;}
+/* 元素级 display 规则（如 .tl-m i{display:block}）权重高于 [data-lang="zh"]，需显式压制，否则英文模式下中英两套数字同时显示 */
+body:not(.zh) i[data-lang="zh"],
+body:not(.zh) span[data-lang="zh"],
+body:not(.zh) div[data-lang="zh"],
+body:not(.zh) p[data-lang="zh"]{display:none;}
 
 /* ══════════ RESPONSIVE · WEB + MOBILE ══════════ */
 html{-webkit-text-size-adjust:100%;}
